@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cenderawasih Buku Kios</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f6b5c">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="Cenderawasih Buku Kios: buku catatan digital untuk kios dan warung kecil di Papua. Pemilik mencatat penjualan, stok barang, utang pelanggan (bon), dan melihat laporan harian sampai tahunan. Tampilan besar dan sederhana untuk HP, mirip buku kas, data tersimpan di perangkat.">
+<style>
+:root{--bg:#f3f6f3;--card:#fff;--tx:#14302b;--mut:#5d716c;--pri:#0f6b5c;--onpri:#fff;--acc:#f2b707;--onacc:#2b2100;--bad:#c0392b;--ok:#1b7f4b;--bd:#d6e0dc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b18;--card:#16282400;--card:#162824;--tx:#e8f1ee;--mut:#9ab3ac;--pri:#3fb8a1;--onpri:#06231d;--acc:#f2b707;--bad:#ff7b6b;--ok:#5fd39a;--bd:#2a4039;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b18;--card:#162824;--tx:#e8f1ee;--mut:#9ab3ac;--pri:#3fb8a1;--onpri:#06231d;--acc:#f2b707;--bad:#ff7b6b;--ok:#5fd39a;--bd:#2a4039;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+header{background:var(--pri);color:var(--onpri);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--acc)}
+header b{font-size:20px}header span{font-size:13px;opacity:.9}
+main{padding:14px;max-width:640px;margin:0 auto}
+h2{font-size:18px;margin:4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.item{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;text-align:left;color:var(--tx);font:inherit;min-height:84px;cursor:pointer;position:relative}
+.item:active{background:var(--bd)}
+.item b{display:block;font-size:16px}.item small{color:var(--mut)}
+.item .q{position:absolute;top:8px;right:8px;background:var(--acc);color:var(--onacc);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-weight:700;font-size:14px;padding:0 6px}
+.item.low small.st{color:var(--bad);font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}
+.btn{border:0;border-radius:10px;background:var(--pri);color:var(--onpri);font:inherit;font-weight:700;padding:12px 16px;min-height:48px;cursor:pointer;flex:1}
+.btn.acc{background:var(--acc);color:var(--onacc)}.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}.btn.sm{min-height:40px;padding:8px 12px;flex:none;font-size:14px}
+.mut{color:var(--mut);font-size:14px}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.big{font-size:26px;font-weight:800}
+input{width:100%;font:inherit;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);margin:4px 0 10px;min-height:48px}
+label{font-size:14px;color:var(--mut)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:13px;padding:8px 0;min-height:60px;cursor:pointer}
+nav button i{display:block;font-style:normal;font-size:22px}
+nav button.on{color:var(--pri);font-weight:700;box-shadow:inset 0 3px 0 var(--acc)}
+.cart{position:sticky;bottom:70px;background:var(--card);border:2px solid var(--pri);border-radius:12px;padding:12px;margin-top:14px}
+.badge{background:var(--bad);color:#fff;border-radius:6px;font-size:12px;padding:2px 6px;margin-left:6px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.tabs button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;white-space:nowrap;min-height:40px}
+.tabs button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.bar{height:10px;border-radius:5px;background:var(--acc);margin-top:4px}
+#m{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;align-items:flex-end}
+#m.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet h3{margin:0 0 8px}
+#t{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;display:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div><small style="display:block;font-size:12px;opacity:.9">Cenderawasih</small><b>Buku Kios</b></div><span id="tgl"></span></header>
+<main id="v"></main>
+<nav id="nav"></nav>
+<div id="m"></div><div id="t"></div>
+<script>
+var KEY='buku-warung-v1';
+var $=function(s){return document.querySelector(s)};
+var rp=function(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function seed(){
+  var p=[[1,'Indomie goreng','bungkus',2900,3500,40,10],[2,'Beras','liter',13000,15000,25,8],[3,'Gula pasir','ons',1400,1800,30,10],[4,'Minyak goreng','botol',2000,2500,20,6],[5,'Kopi sachet','sachet',1200,1500,50,15],[6,'Rokok ketengan','batang',1500,2000,60,20],[7,'Pinang','tumpuk',8000,10000,12,4],[8,'Air galon','galon',17000,20000,6,3],[9,'Telur','butir',2500,3000,30,10],[10,'Sabun mandi','buah',2500,3500,12,5]];
+  var s={products:p.map(function(a){return{id:a[0],name:a[1],unit:a[2],cost:a[3],price:a[4],stock:a[5],min:a[6]}}),sales:[],debts:[],nid:11};
+  var now=Date.now();
+  for(var d=0;d<12;d++){for(var k=0;k<3;k++){
+    var a=s.products[(d*3+k)%10],b=s.products[(d*5+k+2)%10],q=(k%3)+1;
+    var it=[{id:a.id,name:a.name,qty:q+1,cost:a.cost,price:a.price},{id:b.id,name:b.name,qty:q,cost:b.cost,price:b.price}];
+    s.sales.push(mkSale(it,'tunai','',now-d*86400000*(d>8?9:1)-k*3600000));
+  }}
+  s.debts.push({who:'Pak Yohanes',amt:45000,t:now-3*86400000},{who:'Mama Lince',amt:22000,t:now-86400000});
+  return s;
+}
+function mkSale(it,pay,who,t){var tot=0,pr=0;it.forEach(function(i){tot+=i.price*i.qty;pr+=(i.price-i.cost)*i.qty});return{t:t||Date.now(),items:it,total:tot,profit:pr,pay:pay,who:who}}
+function load(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var S=load(),tab='jual',cart={},range='hari';
+function toast(x){var e=$('#t');e.textContent=x;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){e.style.display='none'},2200)}
+function modal(title,body,ok,okText){
+  $('#m').innerHTML='<div class="sheet"><h3>'+title+'</h3>'+body+'<div class="row"><button class="btn ghost" onclick="closeM()">Batal</button><button class="btn" id="mok">'+(okText||'Simpan')+'</button></div></div>';
+  $('#m').classList.add('on');
+  $('#mok').onclick=function(){if(ok()!==false)closeM()};
+  var f=$('#m input');if(f)f.focus();
+}
+function closeM(){$('#m').classList.remove('on')}
+function prod(id){return S.products.filter(function(p){return p.id===id})[0]}
+function cartTotal(){var t=0;for(var id in cart)t+=prod(+id).price*cart[id];return t}
+function add(id,n){
+  var p=prod(id),q=(cart[id]||0)+n;
+  if(q>p.stock){toast('Stok '+p.name+' tinggal '+p.stock);return}
+  if(q<=0)delete cart[id];else cart[id]=q;render();
+}
+function pay(kind){
+  var ids=Object.keys(cart);if(!ids.length)return;
+  if(kind==='bon'){
+    var names=S.debts.map(function(d){return '<option value="'+esc(d.who)+'">'}).join('');
+    modal('Catat sebagai bon','<label>Nama pelanggan</label><input id="who" list="dl" placeholder="Contoh: Pak Yohanes"><datalist id="dl">'+names+'</datalist><div class="mut">Total '+rp(cartTotal())+'</div>',function(){
+      var w=$('#who').value.trim();if(!w){toast('Isi nama pelanggan');return false}
+      done('bon',w);
+    },'Catat bon');
+  }else done('tunai','');
+}
+function done(kind,who){
+  var it=Object.keys(cart).map(function(id){var p=prod(+id);p.stock-=cart[id];return{id:p.id,name:p.name,qty:cart[id],cost:p.cost,price:p.price}});
+  var s=mkSale(it,kind,who);S.sales.push(s);
+  if(kind==='bon'){var d=S.debts.filter(function(x){return x.who.toLowerCase()===who.toLowerCase()})[0];if(d)d.amt+=s.total;else S.debts.push({who:who,amt:s.total,t:Date.now()})}
+  cart={};save();toast(kind==='bon'?'Bon tercatat':'Tersimpan: '+rp(s.total));render();
+}
+function vJual(){
+  if(!S.products.length)return '<div class="card"><b>Belum ada barang.</b><p class="mut">Tambahkan barang dagangan dulu di layar Stok.</p><button class="btn" onclick="tab=\'stok\';render()">Ke layar Stok</button></div>';
+  var h='<h2>Ketuk barang yang terjual</h2><div class="grid">'+S.products.map(function(p){
+    var q=cart[p.id];
+    return '<button class="item'+(p.stock<=p.min?' low':'')+'" onclick="add('+p.id+',1)">'+(q?'<span class="q">'+q+'</span>':'')+'<b>'+esc(p.name)+'</b><small>'+rp(p.price)+' / '+esc(p.unit)+'</small><br><small class="st">Stok '+p.stock+'</small></button>'}).join('')+'</div>';
+  var ids=Object.keys(cart);
+  if(ids.length){
+    h+='<div class="cart">'+ids.map(function(id){var p=prod(+id);return '<div class="row sp" style="margin-bottom:6px"><span>'+esc(p.name)+' <span class="mut">'+rp(p.price)+'</span></span><span class="row"><button class="btn ghost sm" onclick="add('+p.id+',-1)">−</button><b>'+cart[id]+'</b><button class="btn ghost sm" onclick="add('+p.id+',1)">+</button></span></div>'}).join('')
+     +'<div class="row sp" style="margin:8px 0"><span>Total</span><span class="big">'+rp(cartTotal())+'</span></div><div class="row"><button class="btn" onclick="pay(\'tunai\')">Bayar tunai</button><button class="btn acc" onclick="pay(\'bon\')">Bon</button></div></div>';
+  }
+  return h;
+}
+function vStok(){
+  var low=S.products.filter(function(p){return p.stock<=p.min}).length;
+  var h='<div class="row sp"><h2>Stok barang</h2><button class="btn sm" onclick="editP(0)">Barang baru</button></div>';
+  if(low)h+='<div class="card bad"><b>'+low+' barang hampir habis.</b> Segera belanja.</div>';
+  return h+(S.products.length?'':'<div class="card mut">Belum ada barang. Ketuk Barang baru di atas.</div>')+S.products.map(function(p){
+    var l=p.stock<=p.min;
+    return '<div class="card"><div class="row sp"><b>'+esc(p.name)+(l?'<span class="badge">Hampir habis</span>':'')+'</b><span class="big '+(l?'bad':'')+'">'+p.stock+'</span></div><div class="mut">Modal '+rp(p.cost)+' · Jual '+rp(p.price)+' · per '+esc(p.unit)+'</div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="addStock('+p.id+')">+ Tambah stok</button><button class="btn ghost sm" onclick="editP('+p.id+')">Ubah harga</button></div></div>'}).join('');
+}
+function addStock(id){
+  var p=prod(id);
+  modal('Tambah stok: '+esc(p.name),'<label>Jumlah masuk ('+esc(p.unit)+')</label><input id="n" type="number" inputmode="numeric"><label>Harga modal baru (kosongkan jika tetap)</label><input id="c" type="number" inputmode="numeric" placeholder="'+p.cost+'">',function(){
+    var n=+$('#n').value;if(!(n>0)){toast('Isi jumlah');return false}
+    p.stock+=n;var c=+$('#c').value;if(c>0)p.cost=c;save();render();toast('Stok bertambah');
+  });
+}
+function editP(id){
+  var p=id?prod(id):{name:'',unit:'buah',cost:'',price:'',min:5};
+  modal(id?'Ubah '+esc(p.name):'Barang baru','<label>Nama barang</label><input id="a" value="'+esc(p.name)+'"><label>Satuan (buah, tumpuk, ikat, karung...)</label><input id="b" value="'+esc(p.unit)+'"><label>Harga modal</label><input id="c" type="number" inputmode="numeric" value="'+p.cost+'"><label>Harga jual</label><input id="d" type="number" inputmode="numeric" value="'+p.price+'"><label>Ingatkan jika stok tinggal</label><input id="e" type="number" inputmode="numeric" value="'+p.min+'">'+(id?'<button class="btn ghost sm" style="color:var(--bad);margin-bottom:10px" onclick="delP('+id+')">Hapus barang ini</button>':''),function(){
+    var nm=$('#a').value.trim(),pr=+$('#d').value;if(!nm||!(pr>0)){toast('Isi nama dan harga jual');return false}
+    var o={name:nm,unit:$('#b').value.trim()||'buah',cost:+$('#c').value||0,price:pr,min:+$('#e').value||0};
+    if(id)Object.assign(p,o);else{o.id=S.nid++;o.stock=0;S.products.push(o)}
+    save();render();
+  });
+}
+function vBon(){
+  var tot=S.debts.reduce(function(a,d){return a+d.amt},0);
+  var h='<h2>Bon belum lunas</h2><div class="card"><span class="mut">Total yang harus ditagih</span><div class="big bad">'+rp(tot)+'</div></div>';
+  if(!S.debts.length)h+='<div class="card mut">Tidak ada bon. Catat bon dari layar Jual, tombol kuning.</div>';
+  return h+S.debts.map(function(d,i){
+    var days=Math.floor((Date.now()-d.t)/86400000);
+    var wa='https://wa.me/?text='+encodeURIComponent('Selamat siang '+d.who+', mau ingatkan bon di kios sebesar '+rp(d.amt)+'. Terima kasih.');
+    return '<div class="card"><div class="row sp"><b>'+esc(d.who)+'</b><span class="big">'+rp(d.amt)+'</span></div><div class="mut">Sejak '+days+' hari lalu</div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="payBon('+i+')">Terima bayaran</button><a class="btn ghost sm" style="text-decoration:none;display:grid;place-items:center" href="'+wa+'" target="_blank" rel="noopener">Ingatkan WA</a></div></div>'}).join('');
+}
+function payBon(i){
+  var d=S.debts[i];
+  modal('Bayaran dari '+esc(d.who),'<label>Jumlah dibayar (sisa '+rp(d.amt)+')</label><input id="n" type="number" inputmode="numeric" value="'+d.amt+'">',function(){
+    var n=+$('#n').value;if(!(n>0)){toast('Isi jumlah');return false}
+    d.amt-=Math.min(n,d.amt);if(d.amt<=0)S.debts.splice(i,1);
+    S.sales.push({t:Date.now(),items:[],total:0,profit:0,pay:'bayar-bon',who:d.who,cash:n});
+    save();render();toast('Bayaran dicatat');
+  },'Catat');
+}
+function vLap(){
+  var n=new Date(),st=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  if(range==='minggu')st=new Date(st.getTime()-6*86400000);
+  if(range==='bulan')st=new Date(n.getFullYear(),n.getMonth(),1);
+  if(range==='tahun')st=new Date(n.getFullYear(),0,1);
+  var L=S.sales.filter(function(s){return s.t>=st.getTime()});
+  var om=0,un=0,tu=0,bn=0,cnt=0,top={};
+  L.forEach(function(s){
+    if(s.pay==='bayar-bon'){tu+=s.cash;return}
+    cnt++;om+=s.total;un+=s.profit;if(s.pay==='tunai')tu+=s.total;else bn+=s.total;
+    s.items.forEach(function(i){top[i.name]=(top[i.name]||0)+i.qty});
+  });
+  var tp=Object.keys(top).map(function(k){return[k,top[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,5),mx=tp.length?tp[0][1]:1;
+  var R=[['hari','Hari ini'],['minggu','7 hari'],['bulan','Bulan ini'],['tahun','Tahun ini']];
+  return '<h2>Laporan otomatis</h2><div class="tabs">'+R.map(function(r){return '<button class="'+(range===r[0]?'on':'')+'" onclick="range=\''+r[0]+'\';render()">'+r[1]+'</button>'}).join('')+'</div>'
+   +'<div class="card"><span class="mut">Untung bersih</span><div class="big ok">'+rp(un)+'</div><div class="mut">dari omzet '+rp(om)+' · '+cnt+' transaksi</div></div>'
+   +'<div class="grid"><div class="card"><span class="mut">Uang tunai masuk</span><div class="big" style="font-size:20px">'+rp(tu)+'</div></div><div class="card"><span class="mut">Jadi bon</span><div class="big bad" style="font-size:20px">'+rp(bn)+'</div></div></div>'
+   +'<div class="card"><b>Barang paling laku</b>'+(tp.length?tp.map(function(x){return '<div style="margin-top:8px" class="row sp"><span>'+esc(x[0])+'</span><b>'+x[1]+'</b></div><div class="bar" style="width:'+Math.round(x[1]/mx*100)+'%"></div>'}).join(''):'<div class="mut">Belum ada penjualan.</div>')+'</div>'
+   +'<div class="card"><b>Cadangan data</b><div class="mut">'+(S.lastBackup?'Terakhir: '+new Date(S.lastBackup).toLocaleDateString('id-ID'):'Belum pernah dicadangkan')+'. Simpan cadangan tiap minggu, lalu kirim ke WhatsApp sendiri.</div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="backup()">Simpan cadangan</button><button class="btn ghost sm" onclick="$(\'#f\').click()">Pulihkan</button></div><input id="f" type="file" accept=".json,application/json" style="display:none" onchange="restore(this)"></div><div class="row"><button class="btn ghost sm" style="color:var(--bad)" onclick="wipeData()">Hapus semua data</button><button class="btn ghost sm" onclick="resetData()">Isi data contoh</button></div>';
+}
+function backup(){
+  var n='cenderawasih-buku-kios-'+new Date().toISOString().slice(0,10)+'.json',b=new Blob([JSON.stringify(S)],{type:'application/json'}),f;
+  S.lastBackup=Date.now();save();
+  try{f=new File([b],n,{type:'application/json'})}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Cadangan Cenderawasih Buku Kios'}).catch(function(){})}
+  else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove()}
+  render();
+}
+function restore(inp){
+  var f=inp.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{
+    var d=JSON.parse(r.result);if(!d.products||!d.sales||!d.debts)throw 0;
+    modal('Pulihkan cadangan?','<p class="mut">Catatan di HP ini akan diganti isi file cadangan ('+d.products.length+' barang, '+d.sales.length+' catatan).</p>',function(){
+      S=d;S.nid=Math.max.apply(null,S.products.map(function(p){return p.id}).concat(0))+1;cart={};save();render();toast('Data dipulihkan');
+    },'Ya, pulihkan');
+  }catch(e){toast('File cadangan tidak valid')}};
+  r.readAsText(f);inp.value='';
+}
+function startNew(sample){S=sample?seed():{products:[],sales:[],debts:[],nid:1};cart={};tab=sample?'jual':'stok';save();render();if(!sample)toast('Tambahkan barang pertama Anda')}
+function delP(id){
+  var p=prod(id);
+  modal('Hapus '+esc(p.name)+'?','<p class="mut">Barang hilang dari daftar. Catatan penjualan lama tetap tersimpan di laporan.</p>',function(){
+    S.products=S.products.filter(function(x){return x.id!==id});delete cart[id];save();render();toast('Barang dihapus');
+  },'Ya, hapus');
+}
+function wipeData(){
+  modal('Hapus semua data?','<p class="mut">Semua barang, penjualan, dan bon di HP ini akan hilang. Simpan cadangan dulu kalau masih perlu.</p>',function(){
+    S={products:[],sales:[],debts:[],nid:1};cart={};tab='stok';save();render();toast('Data dikosongkan');
+  },'Ya, hapus semua');
+}
+function resetData(){modal('Ganti dengan data contoh?','<p class="mut">Semua catatan yang Anda buat akan diganti data contoh.</p>',function(){S=seed();cart={};save();render()},'Ya, ganti')}
+function render(){
+  $('#tgl').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+  if(!S){$('#nav').innerHTML='';$('#v').innerHTML='<h2>Selamat datang</h2><div class="card"><p>Cenderawasih Buku Kios membantu mencatat jual, stok, dan bon tanpa buku tulis.</p><p class="mut">Catatan tersimpan di HP ini. Simpan cadangan tiap minggu.</p><button class="btn" style="width:100%;margin-bottom:8px" onclick="startNew(false)">Mulai dengan catatan kosong</button><button class="btn ghost" style="width:100%;margin-bottom:8px" onclick="startNew(true)">Coba dulu dengan data contoh</button><button class="btn ghost" style="width:100%" onclick="$(\'#f\').click()">Pulihkan dari file cadangan</button><input id="f" type="file" accept=".json,application/json" style="display:none" onchange="restore(this)"></div>';return}
+  var T=[['jual','🛒','Jual'],['stok','📦','Stok'],['bon','📒','Bon'],['lap','📊','Laporan']];
+  $('#nav').innerHTML=T.map(function(t){return '<button class="'+(tab===t[0]?'on':'')+'" onclick="tab=\''+t[0]+'\';render()"><i>'+t[1]+'</i>'+t[2]+(t[0]==='bon'&&S.debts.length?'<span class="badge">'+S.debts.length+'</span>':'')+'</button>'}).join('');
+  $('#v').innerHTML={jual:vJual,stok:vStok,bon:vBon,lap:vLap}[tab]();
+  $('#tgl').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+render();
+</script>
+</body>
+</html>
